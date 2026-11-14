@@ -8,23 +8,23 @@
 <meta name="description" content="Campamento Guayacán: desde hace más de cinco décadas, el campamento de vacaciones del Centro Cultural Guayacán para niños de 4.º a 6.º grado. Deporte, aventura, amistad y valores.">
 <meta property="og:title" content="Campamento Guayacán">
 <meta property="og:description" content="Más de cinco décadas de vacaciones con sentido para niños de 4.º a 6.º grado.">
-<meta property="og:image" content="https://campamentoguayacan.org/img/logo.png">
+<meta property="og:image" content="https://campamentoguayacan.org/img/logo-circulo.png">
 <meta property="og:locale" content="es_VE">
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 /* Misma familia que la web de Pozoviejo: una sola página, columna de lectura sobria.
-   Colores tomados del logo (azul y rojo), sobre un fondo de tierra clara de campamento. */
+   Colores tomados del logo (añil y rojo), sobre un fondo de tierra clara de campamento. */
 :root {
   --tierra: #f1ede4;
   --superficie: #faf8f3;
   --tinta: #1d2230;
   --tinta-suave: #4d5463;
-  --azul: #1f3ab8;
-  --noche: #14246b;
-  --rojo: #c8261d;
+  --azul: #3a3394;
+  --noche: #262057;
+  --rojo: #cf3028;
   --linea: #d6d0c3;
   --sobre-oscuro: #f4f1ea;
   --brasa: #f2c46d;
@@ -35,12 +35,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --tierra: #14171f; --superficie: #1b2029; --tinta: #e9e7e2; --tinta-suave: #aab0bb;
-    --azul: #a9b8ff; --noche: #0d1640; --rojo: #ff8a80; --linea: #323a48; color-scheme: dark;
+    --azul: #b9b3ff; --noche: #17123a; --rojo: #ff8a80; --linea: #323a48; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --tierra: #14171f; --superficie: #1b2029; --tinta: #e9e7e2; --tinta-suave: #aab0bb;
-  --azul: #a9b8ff; --noche: #0d1640; --rojo: #ff8a80; --linea: #323a48; color-scheme: dark;
+  --azul: #b9b3ff; --noche: #17123a; --rojo: #ff8a80; --linea: #323a48; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -82,13 +82,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .portada h1 em { font-style: italic; color: var(--brasa); }
 .portada .bajada { font-size: 1.2rem; margin-top: 1.2rem; max-width: 34rem; color: #d6dbe8; }
 .portada .antetitulo { color: var(--brasa); margin-bottom: 1rem; display: block; }
-.sello { background: #fbf9f4; padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2rem); display: grid; gap: 1rem; justify-items: center; text-align: center; border: 1px solid rgba(255,255,255,.2); }
-.sello img { width: 100%; max-width: 640px; }
-.sello p { color: #3d4454; font-size: .95rem; max-width: 22rem; }
+.sello { display: grid; gap: 1.2rem; justify-items: center; text-align: center; }
+.sello img { width: min(100%, 360px); border-radius: 50%; box-shadow: 0 0 0 8px rgba(255,255,255,.08); }
+.sello p { color: #d6dbe8; font-size: .95rem; max-width: 22rem; }
 .botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
 .boton { display: inline-block; padding: .7rem 1.3rem; border: 1px solid var(--brasa); color: var(--sobre-oscuro); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .boton.lleno { background: var(--brasa); color: #1d2230; }
-@media (max-width: 820px) { .portada .envoltura { grid-template-columns: 1fr; } .sello { order: -1; } }
+@media (max-width: 820px) { .portada .envoltura { grid-template-columns: 1fr; } .sello { order: -1; } .sello img { width: min(72%, 280px); } }
 
 /* Separador: la línea del horizonte con las cabañas */
 .horizonte { display: block; width: 100%; height: 34px; color: var(--linea); }
@@ -178,7 +178,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
 <header class="cabecera">
   <div class="envoltura">
     <a class="marca" href="#inicio" aria-label="Campamento Guayacán, inicio">
-      <img src="img/favicon.svg" width="30" height="30" alt="">
+      <img src="img/favicon.png" width="30" height="30" alt="">
       <span>Campamento Guayacán</span>
     </a>
     <nav class="menu" aria-label="Secciones">
@@ -205,7 +205,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
         </div>
       </div>
       <div class="sello">
-        <img src="img/logo.png" width="900" height="318" alt="Logotipo del Campamento Guayacán: una G roja trazada a mano y la palabra Guayacán en azul.">
+        <img src="img/logo-circulo.png" width="560" height="560" alt="Logotipo del Campamento Guayacán: un círculo con franjas rojas y la palabra Guayacán en letras añil.">
         <p>Un campamento de varones para niños de 9 a 12 años de toda Venezuela.</p>
       </div>
     </div>
