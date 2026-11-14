@@ -77,18 +77,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Portada */
 .portada { background: var(--noche); color: var(--sobre-oscuro); position: relative; overflow: hidden; }
-.portada .envoltura { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.portada h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 400; }
+.portada .envoltura { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.portada h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 400; }
 .portada h1 em { font-style: italic; color: var(--brasa); }
 .portada .bajada { font-size: 1.2rem; margin-top: 1.2rem; max-width: 34rem; color: #d6dbe8; }
 .portada .antetitulo { color: var(--brasa); margin-bottom: 1rem; display: block; }
-.sello { background: #fbf9f4; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem; justify-items: center; text-align: center; border: 1px solid rgba(255,255,255,.2); }
-.sello img { width: min(100%, 380px); }
+.sello { background: #fbf9f4; padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2rem); display: grid; gap: 1rem; justify-items: center; text-align: center; border: 1px solid rgba(255,255,255,.2); }
+.sello img { width: 100%; max-width: 640px; }
 .sello p { color: #3d4454; font-size: .95rem; max-width: 22rem; }
 .botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
 .boton { display: inline-block; padding: .7rem 1.3rem; border: 1px solid var(--brasa); color: var(--sobre-oscuro); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .boton.lleno { background: var(--brasa); color: #1d2230; }
-@media (max-width: 820px) { .portada .envoltura { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .portada .envoltura { grid-template-columns: 1fr; } .sello { order: -1; } }
 
 /* Separador: la línea del horizonte con las cabañas */
 .horizonte { display: block; width: 100%; height: 34px; color: var(--linea); }
@@ -198,7 +198,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
       <div>
         <span class="antetitulo">Campamento de vacaciones · desde hace más de cinco décadas</span>
         <h1>Unas vacaciones de <em>aventura</em>, amistad y crecimiento</h1>
-        <p class="bajada">Cada verano, el Centro Cultural Guayacán organiza un campamento para niños de 4.º a 6.º grado. Diez días de deporte, juegos, creatividad y vida en equipo, con el acompañamiento de jóvenes universitarios.</p>
+        <p class="bajada">Cada verano, el Centro Cultural Guayacán organiza un campamento para niños de 4.º a 6.º grado de toda Venezuela. Diez días de deporte, juegos, creatividad y vida en equipo, con el acompañamiento de jóvenes universitarios.</p>
         <div class="botones">
           <a class="boton lleno" href="#actividades">Qué hacemos</a>
           <a class="boton" href="#padres">Información para padres</a>
@@ -206,7 +206,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
       </div>
       <div class="sello">
         <img src="img/logo.png" width="900" height="318" alt="Logotipo del Campamento Guayacán: una G roja trazada a mano y la palabra Guayacán en azul.">
-        <p>Un campamento de varones para niños de 9 a 12 años, con participantes de Caracas, Valencia y Maracaibo.</p>
+        <p>Un campamento de varones para niños de 9 a 12 años de toda Venezuela.</p>
       </div>
     </div>
   </div>
@@ -226,7 +226,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
         <div class="datos">
           <div><strong>50+</strong><span>años de campamentos de verano</span></div>
           <div><strong>4.º–6.º</strong><span>grado: niños de 9 a 12 años</span></div>
-          <div><strong>3</strong><span>ciudades de salida: Caracas, Valencia y Maracaibo</span></div>
+          <div><strong>Venezuela</strong><span>campistas de todo el país</span></div>
         </div>
       </div>
     </div>
@@ -300,7 +300,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
       <div class="cabeza">
         <span class="antetitulo">Quiénes acompañan</span>
         <h2>Un equipo pendiente de cada niño</h2>
-        <p>Desde que los campistas llegan al centro cultural de su ciudad hasta que regresan a casa, están siempre acompañados. Cada niño tiene al menos cuatro personas del equipo pendientes de él.</p>
+        <p>Desde que los campistas salen de su ciudad hasta que regresan a casa, están siempre acompañados. Cada niño tiene al menos cuatro personas del equipo pendientes de él.</p>
       </div>
       <div class="equipo">
         <div><h3>Directores</h3><p>Adultos responsables del campamento, de su organización y del trato con las familias.</p></div>
@@ -321,9 +321,9 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
       </div>
       <div class="dos">
         <ol class="linea-tiempo">
-          <li><time>Inicios</time><div><h3>Los primeros campamentos</h3><p>Hace más de cinco décadas, el Centro Cultural Guayacán, en Caracas, comienza a organizar cada verano un campamento para los niños que asisten a sus actividades.</p></div></li>
+          <li><time>Inicios</time><div><h3>Los primeros campamentos</h3><p>Hace más de cinco décadas, el Centro Cultural Guayacán, en Caracas, comienza a organizar cada verano un campamento para niños.</p></div></li>
           <li><time>1977</time><div><h3>La cartelera de puntos</h3><p>Las fotografías de ese año ya muestran lo que sigue siendo el corazón del campamento: las cabañas, la competencia por puntos y las noches de juegos.</p></div></li>
-          <li><time>Tres ciudades</time><div><h3>Caracas, Valencia y Maracaibo</h3><p>Al campamento se suman niños de los centros culturales de Valencia y Maracaibo, que viajan juntos en autobús hasta la sede.</p></div></li>
+          <li><time>Todo el país</time><div><h3>Un campamento nacional</h3><p>Al campamento se suman niños de otras ciudades de Venezuela, que viajan juntos en autobús hasta la sede.</p></div></li>
           <li><time>Barquisimeto</time><div><h3>El Colegio Rioclaro</h3><p>El campamento encuentra una sede estable en el Colegio Rioclaro, en la antigua hacienda Las Trinitarias.</p></div></li>
           <li><time>Hoy</time><div><h3>La misma ilusión</h3><p>Cada edición recoge la experiencia de las anteriores para seguir ofreciendo unas vacaciones seguras, alegres y con sentido.</p></div></li>
         </ol>
@@ -353,7 +353,7 @@ footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127
         </details>
         <details>
           <summary>¿Cómo viajan los niños?</summary>
-          <p>En autobuses de línea comercial contratados por el campamento, que salen desde los centros culturales de Caracas, Valencia y Maracaibo. El equipo viaja con ellos en todo momento.</p>
+          <p>En autobuses de línea comercial contratados por el campamento, que salen desde distintas ciudades del país, como Caracas, Valencia y Maracaibo. El equipo viaja con ellos en todo momento.</p>
         </details>
         <details>
           <summary>¿Qué medidas de seguridad hay?</summary>
