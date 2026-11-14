@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campamento Guayacán</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Campamento Guayacán: desde hace más de cinco décadas, el campamento de vacaciones del Centro Cultural Guayacán para niños de 4.º a 6.º grado. Deporte, aventura, amistad y valores.">
+<meta property="og:title" content="Campamento Guayacán">
+<meta property="og:description" content="Más de cinco décadas de vacaciones con sentido para niños de 4.º a 6.º grado.">
+<meta property="og:image" content="https://campamentoguayacan.org/img/logo.png">
+<meta property="og:locale" content="es_VE">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Misma familia que la web de Pozoviejo: una sola página, columna de lectura sobria.
+   Colores tomados del logo (azul y rojo), sobre un fondo de tierra clara de campamento. */
+:root {
+  --tierra: #f1ede4;
+  --superficie: #faf8f3;
+  --tinta: #1d2230;
+  --tinta-suave: #4d5463;
+  --azul: #1f3ab8;
+  --noche: #14246b;
+  --rojo: #c8261d;
+  --linea: #d6d0c3;
+  --sobre-oscuro: #f4f1ea;
+  --brasa: #f2c46d;
+  --display: "Spectral", Georgia, "Times New Roman", serif;
+  --texto: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tierra: #14171f; --superficie: #1b2029; --tinta: #e9e7e2; --tinta-suave: #aab0bb;
+    --azul: #a9b8ff; --noche: #0d1640; --rojo: #ff8a80; --linea: #323a48; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --tierra: #14171f; --superficie: #1b2029; --tinta: #e9e7e2; --tinta-suave: #aab0bb;
+  --azul: #a9b8ff; --noche: #0d1640; --rojo: #ff8a80; --linea: #323a48; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--tierra); color: var(--tinta);
+  font-family: var(--texto); font-size: 1.0625rem; line-height: 1.65;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--azul); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+.envoltura {
+  max-width: 68rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+.antetitulo { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--rojo); }
+
+/* Cabecera */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--noche); }
+.cabecera { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--noche); color: var(--sobre-oscuro); }
+.cabecera .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }
+.marca img { flex: none; width: 30px; height: 30px; }
+.marca span { font-family: var(--display); font-size: 1.2rem; letter-spacing: .02em; }
+.menu { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .95rem; }
+.menu a { color: var(--sobre-oscuro); text-decoration: none; opacity: .85; }
+.menu a:hover { opacity: 1; text-decoration: underline; }
+@media (max-width: 640px) { .menu { width: 100%; gap: .2rem 1rem; font-size: .9rem; } }
+
+/* Portada */
+.portada { background: var(--noche); color: var(--sobre-oscuro); position: relative; overflow: hidden; }
+.portada .envoltura { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.portada h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 400; }
+.portada h1 em { font-style: italic; color: var(--brasa); }
+.portada .bajada { font-size: 1.2rem; margin-top: 1.2rem; max-width: 34rem; color: #d6dbe8; }
+.portada .antetitulo { color: var(--brasa); margin-bottom: 1rem; display: block; }
+.sello { background: #fbf9f4; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem; justify-items: center; text-align: center; border: 1px solid rgba(255,255,255,.2); }
+.sello img { width: min(100%, 380px); }
+.sello p { color: #3d4454; font-size: .95rem; max-width: 22rem; }
+.botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.boton { display: inline-block; padding: .7rem 1.3rem; border: 1px solid var(--brasa); color: var(--sobre-oscuro); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.boton.lleno { background: var(--brasa); color: #1d2230; }
+@media (max-width: 820px) { .portada .envoltura { grid-template-columns: 1fr; } }
+
+/* Separador: la línea del horizonte con las cabañas */
+.horizonte { display: block; width: 100%; height: 34px; color: var(--linea); }
+
+/* Secciones */
+section { padding-block: clamp(3rem, 7vw, 5rem); }
+.cabeza { display: grid; gap: .7rem; max-width: 42rem; margin-bottom: 2.5rem; }
+.cabeza p { color: var(--tinta-suave); font-size: 1.1rem; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.dos > * { min-width: 0; }
+.prosa { display: grid; gap: 1.1rem; max-width: 40rem; }
+@media (max-width: 820px) { .dos { grid-template-columns: 1fr; } }
+
+.cita { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.65rem); line-height: 1.4; font-style: italic; border-left: 3px solid var(--rojo); padding-left: 1.2rem; }
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linea); border: 1px solid var(--linea); margin-top: 2rem; }
+.datos div { background: var(--superficie); padding: 1.1rem 1rem; }
+.datos strong { display: block; font-family: var(--display); font-size: 1.9rem; font-weight: 500; color: var(--azul); font-variant-numeric: tabular-nums; }
+.datos span { font-size: .9rem; color: var(--tinta-suave); }
+@media (max-width: 520px) { .datos { grid-template-columns: 1fr; } }
+
+/* Un día en el campamento */
+.fondo-claro { background: var(--superficie); }
+.jornada { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+.jornada li { background: var(--superficie); padding: 1.2rem 1.1rem; display: grid; gap: .35rem; align-content: start; min-width: 0; }
+.jornada .hora { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rojo); font-weight: 600; }
+.jornada h3 { font-size: 1.15rem; }
+.jornada p { color: var(--tinta-suave); font-size: .97rem; }
+@media (max-width: 900px) { .jornada { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .jornada { grid-template-columns: 1fr; } }
+
+/* Actividades */
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem 2.5rem; margin-top: 3.5rem; }
+.area { display: grid; gap: .5rem; align-content: start; border-top: 1px solid var(--linea); padding-top: 1.2rem; }
+.area svg { width: 34px; height: 34px; color: var(--azul); }
+.area p { color: var(--tinta-suave); }
+@media (max-width: 900px) { .areas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .areas { grid-template-columns: 1fr; } }
+
+/* Equipo */
+.equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+.equipo div { background: var(--superficie); border: 1px solid var(--linea); padding: 1.2rem; display: grid; gap: .35rem; align-content: start; min-width: 0; }
+.equipo h3 { font-size: 1.15rem; color: var(--azul); font-weight: 600; }
+.equipo p { color: var(--tinta-suave); font-size: .97rem; }
+
+/* Formación */
+.franja { background: var(--noche); color: var(--sobre-oscuro); }
+.franja .antetitulo { color: var(--brasa); }
+.franja p, .franja .cabeza p { color: #d6dbe8; }
+
+/* Historia */
+.linea-tiempo { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--linea); }
+.linea-tiempo li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0 0 1.8rem 1.4rem; position: relative; }
+.linea-tiempo li::before { content: ""; position: absolute; left: -5px; top: .55rem; width: 9px; height: 9px; background: var(--rojo); }
+.linea-tiempo time { font-family: var(--display); font-size: 1.25rem; color: var(--azul); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.linea-tiempo li > div { min-width: 0; }
+.linea-tiempo h3 { font-size: 1.15rem; margin-bottom: .3rem; }
+.linea-tiempo p { color: var(--tinta-suave); }
+@media (max-width: 520px) { .linea-tiempo li { grid-template-columns: 1fr; gap: .2rem; } }
+.archivo { margin: 0; }
+.archivo img { border: 1px solid var(--linea); filter: sepia(.15); }
+.archivo figcaption { font-size: .85rem; color: var(--tinta-suave); margin-top: .5rem; }
+
+/* Padres */
+.preguntas { display: grid; gap: .8rem; }
+details { border: 1px solid var(--linea); background: var(--superficie); padding: .9rem 1.1rem; }
+summary { cursor: pointer; font-weight: 600; }
+details p, details ul { margin-top: .6rem; color: var(--tinta-suave); }
+details ul { padding-left: 1.2rem; display: grid; gap: .2rem; }
+.fondo-claro details { background: var(--tierra); }
+
+/* Contacto */
+.contacto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.contacto > div { border-top: 2px solid var(--tinta); padding-top: 1rem; display: grid; gap: .3rem; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.contacto .etiqueta { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); font-weight: 600; }
+@media (max-width: 760px) { .contacto { grid-template-columns: 1fr; } }
+
+/* Pie */
+footer { background: var(--tinta); color: var(--tierra); padding-block: 2.5rem; font-size: .92rem; }
+footer .envoltura { display: grid; gap: 1rem; }
+footer p { max-width: 48rem; opacity: .9; }
+footer a { color: inherit; }
+footer .colofon { font-size: .85rem; opacity: .7; border-top: 1px solid rgba(127,127,127,.35); padding-top: 1rem; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="Campamento Guayacán, inicio">
+      <img src="img/favicon.svg" width="30" height="30" alt="">
+      <span>Campamento Guayacán</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#campamento">El campamento</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#formacion">Formación</a>
+      <a href="#historia">Historia</a>
+      <a href="#padres">Padres</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="portada">
+    <div class="envoltura">
+      <div>
+        <span class="antetitulo">Campamento de vacaciones · desde hace más de cinco décadas</span>
+        <h1>Unas vacaciones de <em>aventura</em>, amistad y crecimiento</h1>
+        <p class="bajada">Cada verano, el Centro Cultural Guayacán organiza un campamento para niños de 4.º a 6.º grado. Diez días de deporte, juegos, creatividad y vida en equipo, con el acompañamiento de jóvenes universitarios.</p>
+        <div class="botones">
+          <a class="boton lleno" href="#actividades">Qué hacemos</a>
+          <a class="boton" href="#padres">Información para padres</a>
+        </div>
+      </div>
+      <div class="sello">
+        <img src="img/logo.png" width="900" height="318" alt="Logotipo del Campamento Guayacán: una G roja trazada a mano y la palabra Guayacán en azul.">
+        <p>Un campamento de varones para niños de 9 a 12 años, con participantes de Caracas, Valencia y Maracaibo.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="horizonte" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 33H120l18-16 18 16H330l22-20 22 20H600l16-14 16 14H820l20-18 20 18H1060l14-12 14 12H1200" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+
+  <section id="campamento">
+    <div class="envoltura dos">
+      <div class="prosa">
+        <span class="antetitulo">El campamento</span>
+        <h2>Diez días para hacer amigos y descubrir de qué es capaz cada uno</h2>
+        <p>El Campamento Guayacán ofrece a las familias que lo desean la posibilidad de que sus hijos pasen parte de sus vacaciones en un ambiente sano, alegre y exigente. El compañerismo, la creatividad, el espíritu de aventura y la sana competencia marcan el ritmo de cada jornada.</p>
+        <p>Los campistas se organizan en cabañas: equipos que conviven, compiten entre sí, suman puntos y preparan juntos los grandes juegos del campamento. Al frente de cada cabaña hay un instructor, un joven universitario que los guía, y varios monitores que lo ayudan.</p>
+        <p>En los últimos años el campamento se ha celebrado en Barquisimeto, estado Lara, en la sede del Colegio Rioclaro, la antigua hacienda Las Trinitarias: un recinto amplio, con canchas, áreas verdes y salones adaptados como dormitorios.</p>
+      </div>
+      <div>
+        <p class="cita">Se trata de fomentar en todo momento la amistad, la sana competencia y el crecimiento en valores.</p>
+        <div class="datos">
+          <div><strong>50+</strong><span>años de campamentos de verano</span></div>
+          <div><strong>4.º–6.º</strong><span>grado: niños de 9 a 12 años</span></div>
+          <div><strong>3</strong><span>ciudades de salida: Caracas, Valencia y Maracaibo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="actividades" class="fondo-claro">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="antetitulo">Actividades</span>
+        <h2>Un día en Guayacán</h2>
+        <p>Cada jornada combina deporte, juegos en equipo, talleres y un rato para pensar. Así se vive un día típico del campamento.</p>
+      </div>
+      <ol class="jornada">
+        <li><span class="hora">Mañana</span><h3>Revisión de cabañas y deporte</h3><p>Después del desayuno, cada cabaña ordena su espacio y sale a las canchas: olimpiadas, torneos y deportes electivos.</p></li>
+        <li><span class="hora">Mediodía</span><h3>Almuerzo y tiempo libre</h3><p>Comida en común, descanso y una charla breve con los instructores sobre algún valor humano.</p></li>
+        <li><span class="hora">Tarde</span><h3>Talleres y grandes juegos</h3><p>Actividades electivas o juegos de todo el campamento: el Guaya‑mail, el Zipi‑Zape, la carrera de obstáculos o el Tesoro.</p></li>
+        <li><span class="hora">Noche</span><h3>Guayacanazo</h3><p>Después de la cena, un juego nocturno, una fogata o una noche de teatro. Luces apagadas a las once.</p></li>
+      </ol>
+
+      <div class="areas">
+        <article class="area">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="17" cy="17" r="13"/><path d="M17 4v26M4 17h26M8 8c5 4 13 4 18 0M8 26c5-4 13-4 18 0"/></svg>
+          <h3>Deporte</h3>
+          <p>Fútbol, básquet, béisbol y atletismo, con clínicas, entrenamientos y olimpiadas por cabañas. El deporte bien organizado enseña constancia y a saber ganar y perder.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 3l4 9h-8l4-9zM13 12h8v12h-8zM13 24l-4 7M21 24l4 7M17 24v7"/></svg>
+          <h3>Talleres electivos</h3>
+          <p>Cohetería, aeromodelismo, serigrafía en franelas, papiroflexia, caricatura y teatro, según los talentos de los instructores de cada año.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 29h24M10 29l7-19 7 19M17 10V5l6 2-6 2"/></svg>
+          <h3>Grandes juegos</h3>
+          <p>Gymkhanas temáticas, retos en equipo contra el reloj, la búsqueda del tesoro con pistas y una feria preparada por las propias cabañas.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 5c3 5 7 7 7 13a7 7 0 01-14 0c0-4 2-5 3-8 1 2 2 3 4 3-1-3-1-5 0-8zM7 31l20-5M27 31L7 26"/></svg>
+          <h3>Fogatas y noches especiales</h3>
+          <p>Noches de fogata por cabañas, audiciones y noche de talentos, y obras de teatro que los niños montan con ayuda de sus instructores.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 22h26l-3 6H7zM9 22V12h16v10M13 12V8h8v4"/></svg>
+          <h3>Paseo</h3>
+          <p>A mitad del campamento, una salida a un club con piscina o a una granja cercana, siempre a destinos seguros.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 5h12v6a6 6 0 01-12 0zM11 7H6c0 4 2 6 5 6M23 7h5c0 4-2 6-5 6M17 17v6M12 29h10l-1-6h-8z"/></svg>
+          <h3>Premiación</h3>
+          <p>La última noche se entregan los premios a las cabañas. Más que el trofeo, queda el recuerdo de un equipo que aprendió a trabajar unido.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacion" class="franja">
+    <div class="envoltura dos">
+      <div class="cabeza" style="margin-bottom:0">
+        <span class="antetitulo">Formación</span>
+        <h2>Crecer en valores, también en vacaciones</h2>
+        <p>El campamento quiere ayudar a cada niño a ser mejor amigo, mejor compañero y mejor hijo.</p>
+      </div>
+      <div class="prosa">
+        <p>Durante el campamento, los instructores y monitores dan a cada cabaña charlas breves, de unos quince minutos, sobre la amistad, el orden, la generosidad, la sinceridad o el espíritu de servicio.</p>
+        <p>La atención espiritual está confiada a la Prelatura del Opus Dei. Un sacerdote acompaña el campamento, celebra la Santa Misa y está disponible para quien quiera conversar o confesarse. La participación en los actos de piedad es siempre libre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo-seccion">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="antetitulo">Quiénes acompañan</span>
+        <h2>Un equipo pendiente de cada niño</h2>
+        <p>Desde que los campistas llegan al centro cultural de su ciudad hasta que regresan a casa, están siempre acompañados. Cada niño tiene al menos cuatro personas del equipo pendientes de él.</p>
+      </div>
+      <div class="equipo">
+        <div><h3>Directores</h3><p>Adultos responsables del campamento, de su organización y del trato con las familias.</p></div>
+        <div><h3>Coordinadores</h3><p>Universitarios con experiencia en campamentos anteriores que preparan los juegos, los deportes y la logística.</p></div>
+        <div><h3>Instructores</h3><p>Líderes de cada cabaña. Guían a los campistas en todas las actividades y compiten con ellos por los puntos.</p></div>
+        <div><h3>Monitores</h3><p>Ayudantes del instructor en el cuidado de los niños y en el aprovechamiento de cada juego.</p></div>
+        <div><h3>Médico y capellán</h3><p>Un médico atiende cualquier necesidad de salud y un sacerdote se ocupa de la atención espiritual.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia" class="fondo-claro">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="antetitulo">Historia</span>
+        <h2>Varias generaciones de campistas</h2>
+        <p>Muchos de los padres que hoy inscriben a sus hijos fueron campistas, monitores o instructores de Guayacán. La tradición pasa de una generación a la siguiente.</p>
+      </div>
+      <div class="dos">
+        <ol class="linea-tiempo">
+          <li><time>Inicios</time><div><h3>Los primeros campamentos</h3><p>Hace más de cinco décadas, el Centro Cultural Guayacán, en Caracas, comienza a organizar cada verano un campamento para los niños que asisten a sus actividades.</p></div></li>
+          <li><time>1977</time><div><h3>La cartelera de puntos</h3><p>Las fotografías de ese año ya muestran lo que sigue siendo el corazón del campamento: las cabañas, la competencia por puntos y las noches de juegos.</p></div></li>
+          <li><time>Tres ciudades</time><div><h3>Caracas, Valencia y Maracaibo</h3><p>Al campamento se suman niños de los centros culturales de Valencia y Maracaibo, que viajan juntos en autobús hasta la sede.</p></div></li>
+          <li><time>Barquisimeto</time><div><h3>El Colegio Rioclaro</h3><p>El campamento encuentra una sede estable en el Colegio Rioclaro, en la antigua hacienda Las Trinitarias.</p></div></li>
+          <li><time>Hoy</time><div><h3>La misma ilusión</h3><p>Cada edición recoge la experiencia de las anteriores para seguir ofreciendo unas vacaciones seguras, alegres y con sentido.</p></div></li>
+        </ol>
+        <figure class="archivo">
+          <img src="img/cartelera-1977.jpg" width="676" height="593" alt="Fotografía en blanco y negro de una cartelera con la tabla de puntos de las cabañas, numeradas del 1 al 6, en el campamento de 1977.">
+          <figcaption>La tabla de puntos de las cabañas en el campamento de 1977. Archivo del Centro Cultural Guayacán.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="padres">
+    <div class="envoltura dos">
+      <div class="cabeza">
+        <span class="antetitulo">Para los padres</span>
+        <h2>Lo que conviene saber</h2>
+        <p>Los padres son los primeros educadores de sus hijos. Queremos que conozcan bien el campamento y que estén tranquilos durante esos días.</p>
+      </div>
+      <div class="preguntas">
+        <details open>
+          <summary>¿Quiénes pueden participar?</summary>
+          <p>Niños varones que cursan de 4.º a 6.º grado, de 9 a 12 años aproximadamente.</p>
+        </details>
+        <details>
+          <summary>¿Cuándo y dónde es?</summary>
+          <p>Durante las vacaciones escolares, entre finales de julio y la primera quincena de agosto. La duración es de unos diez días. La sede y las fechas exactas se anuncian cada año.</p>
+        </details>
+        <details>
+          <summary>¿Cómo viajan los niños?</summary>
+          <p>En autobuses de línea comercial contratados por el campamento, que salen desde los centros culturales de Caracas, Valencia y Maracaibo. El equipo viaja con ellos en todo momento.</p>
+        </details>
+        <details>
+          <summary>¿Qué medidas de seguridad hay?</summary>
+          <p>El recinto tiene vigilancia y está en una zona poblada. Los niños duermen en sus cabañas y el equipo, en habitaciones cercanas. Hay un médico durante todo el campamento y los participantes cuentan con seguro.</p>
+        </details>
+        <details>
+          <summary>¿Pueden llevar teléfono celular?</summary>
+          <p>Recomendamos que no, para que se integren mejor y evitar pérdidas. Hay un teléfono de contacto para que los niños hablen con sus padres, y un fotógrafo recoge los mejores momentos.</p>
+        </details>
+        <details>
+          <summary>¿Qué debe llevar mi hijo?</summary>
+          <ul>
+            <li>Ropa cómoda y usada: franelas, pantalones, shorts, traje de baño, chaqueta y pijamas.</li>
+            <li>Dos pares de zapatos, sandalias y, si tiene, zapatos de fútbol.</li>
+            <li>Sábanas, cobija, almohada, dos toallas y una bolsa para la ropa sucia.</li>
+            <li>Útiles de aseo personal, linterna y repelente de insectos.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>¿Cómo se inscribe?</summary>
+          <p>Escríbenos y te enviaremos la planilla de inscripción, el Manual del Campista y los datos para tramitar el permiso de viaje del menor.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="fondo-claro">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="antetitulo">Contacto</span>
+        <h2>Inscripciones e información</h2>
+        <p>Con gusto respondemos a cualquier pregunta sobre el próximo campamento.</p>
+      </div>
+      <div class="contacto">
+        <div>
+          <span class="etiqueta">Organiza</span>
+          <p>Centro Cultural Guayacán<br>Caracas, Venezuela</p>
+        </div>
+        <div>
+          <span class="etiqueta">Instagram</span>
+          <p><a href="https://www.instagram.com/campamentoguayacan/" rel="noopener">@campamentoguayacan</a></p>
+        </div>
+        <div>
+          <span class="etiqueta">Mensajes</span>
+          <p>Escríbenos por mensaje directo en <a href="https://www.instagram.com/campamentoguayacan/" rel="noopener">Instagram</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Campamento Guayacán</strong> · Venezuela</p>
+    <p>Actividad del Centro Cultural Guayacán. La atención espiritual está confiada a la Prelatura del Opus Dei.</p>
+    <p class="colofon">Edición digital y desarrollo al cuidado de <a href="https://casacapriles.com">Casa Capriles</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
